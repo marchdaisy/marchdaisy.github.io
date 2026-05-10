@@ -1,0 +1,40 @@
+{
+  "levels": [
+    {
+      "key": "ASH1",
+      "name": "入门 (20~30级)",
+      "file": "ASH1.json",
+      "count": 1021
+    },
+    {
+      "key": "ASH2",
+      "name": "初级 (14~19级)",
+      "file": "ASH2.json",
+      "count": 1021
+    },
+    {
+      "key": "ASH3",
+      "name": "中级 (10~13级)",
+      "file": "ASH3.json",
+      "count": 1019
+    },
+    {
+      "key": "ASH4",
+      "name": "高级 (7~9级)",
+      "file": "ASH4.json",
+      "count": 1021
+    },
+    {
+      "key": "ASH5",
+      "name": "有段 (4~6级)",
+      "file": "ASH5.json",
+      "count": 1019
+    },
+    {
+      "key": "ASH6",
+      "name": "考级 (1~3级)",
+      "file": "ASH6.json",
+      "count": 1023
+    }
+  ]
+}

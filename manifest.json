@@ -1,0 +1,16 @@
+{
+  "name": "围棋作业 GoTrainer",
+  "short_name": "围棋作业",
+  "description": "离线围棋题库（死活 / 对杀 / 手筋）— iPad 友好，点击落子、自动判题",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3e0b8",
+  "theme_color": "#e2b876",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

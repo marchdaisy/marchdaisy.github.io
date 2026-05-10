@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#e2b876" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="围棋作业" />
+  <title>围棋作业 - GoTrainer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- 主页 -->
+  <section id="view-home" class="view">
+    <header class="appbar">
+      <h1>围棋作业</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="btn-settings" title="设置" aria-label="设置">⚙</button>
+    </header>
+    <main class="home">
+      <div id="cert-banner" class="cert-banner hidden">
+        <span class="cert-icon" id="cert-banner-icon">🏅</span>
+        <span id="cert-text">欢迎回来</span>
+      </div>
+      <div id="level-grid" class="level-grid">
+        <div class="skeleton">加载中…</div>
+      </div>
+      <div class="home-actions">
+        <button class="action-btn" id="btn-wrongbook">
+          <span class="big">错题本</span><span class="sub" id="wrongbook-count">0</span>
+        </button>
+        <button class="action-btn" id="btn-resume" disabled>
+          <span class="big">继续上次</span><span class="sub" id="resume-info">—</span>
+        </button>
+      </div>
+      <p class="tip">全部题目离线可用，点击棋盘落子。</p>
+    </main>
+  </section>
+
+  <!-- 题目列表 -->
+  <section id="view-list" class="view hidden">
+    <header class="appbar">
+      <button class="icon-btn" id="btn-list-back" aria-label="返回">←</button>
+      <h1 id="list-title">题目列表</h1>
+      <div class="spacer"></div>
+      <select id="list-filter" aria-label="筛选">
+        <option value="all">全部</option>
+        <option value="unsolved">未通过</option>
+        <option value="solved">已通过</option>
+        <option value="wrong">错过</option>
+      </select>
+    </header>
+    <main class="list" id="problem-list"></main>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="view-play" class="view hidden">
+    <header class="appbar">
+      <button class="icon-btn" id="btn-play-back" aria-label="返回">←</button>
+      <div class="play-title">
+        <div class="t1" id="play-title">题目</div>
+        <div class="t2" id="play-sub">—</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="timer" id="timer">00:00</div>
+      <button class="icon-btn" id="btn-sound" title="音效" aria-label="音效">🔊</button>
+    </header>
+    <main class="play">
+      <div class="board-wrap">
+        <canvas id="board" width="720" height="720" aria-label="围棋棋盘"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </div>
+      <div class="play-controls">
+        <button class="ctl" id="btn-prev">◀ 上一题</button>
+        <button class="ctl" id="btn-retry">重做</button>
+        <button class="ctl" id="btn-hint">提示</button>
+        <button class="ctl" id="btn-show-answer">正解演示</button>
+        <button class="ctl primary" id="btn-next">下一题 ▶</button>
+      </div>
+      <div class="status-bar">
+        <span id="status-left">请黑先行棋</span>
+        <span id="status-right"></span>
+      </div>
+    </main>
+  </section>
+
+  <!-- 证书弹窗 -->
+  <div id="cert-modal" class="modal hidden">
+    <div class="modal-body cert-body">
+      <div class="cert-card" data-tier="3">
+        <div class="cert-ring" id="cert-ring">🏆</div>
+        <div class="cert-medal-label" id="cert-medal-label">优秀勋章</div>
+        <h2 id="cert-title">优秀达成</h2>
+        <p class="cert-msg" id="cert-msg"></p>
+        <p class="cert-subject">恭喜 <b id="cert-name">棋友</b></p>
+        <p>完成了 <b id="cert-level-name">入门</b>（<b id="cert-kyu">20~30级</b>）的练习</p>
+        <p class="cert-progress" id="cert-progress-text"></p>
+        <p class="cert-next" id="cert-next"></p>
+        <p class="cert-date" id="cert-date"></p>
+        <p class="cert-sig">GoTrainer · 围棋练习</p>
+      </div>
+      <div class="modal-actions">
+        <button class="ctl" id="cert-share">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-body">
+      <h2>设置</h2>
+      <label class="row">
+        <span>您的称呼（证书用）</span>
+        <input id="setting-name" type="text" placeholder="棋友" maxlength="16" />
+      </label>
+      <label class="row">
+        <span>音效</span>
+        <input id="setting-sound" type="checkbox" checked />
+      </label>
+      <label class="row">
+        <span>深色模式</span>
+        <input id="setting-dark" type="checkbox" />
+      </label>
+      <hr />
+      <div class="row">
+        <button class="ctl danger" id="setting-reset">清空全部进度</button>
+      </div>
+      <div class="modal-actions">
+        <button class="ctl primary" id="setting-close">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/judge.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>
